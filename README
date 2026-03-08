@@ -1,0 +1,47 @@
+---- Preprocessing ------------------
+
+Apply multiple preprocesses, a rotation if the angle is specified, show the result image, and can save it if specified.
+
+Shell command :
+To create the executable :
+make all
+gcc preprocessing.c -o preprocess -lm $(pkg-config --cflags --libs gtk+-3.0)
+
+To call the executable :
+./preprocess image rotation_angle save
+
+image : name of the image file
+rotation_angle : int value, can be NULL if no rotation is needed
+save : save the result image after the pretreatments, can be NULL if there
+       no need to save the image
+
+
+---- Locating and splitting ---------
+
+Locate the grid, characters and list of words.
+
+Shell command :
+make
+./rcg
+make clean
+
+
+---- Letter recognition -------------
+
+Neural network, recognise the letters in images.
+
+Shell command :
+make
+./letter_recognition
+make clean
+
+
+---- Solver -------------------------
+
+Find a word in a word search puzzle
+
+Shell command :
+./solver file_name word
+
+file_name : name of the file containing the grid, as plain text
+word : word to search in the grid (must be not empty)
